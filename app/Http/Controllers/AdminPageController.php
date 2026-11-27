@@ -1769,7 +1769,7 @@ class AdminPageController extends Controller
             'weight_unit_plural' => 'libras',
             'currency_label' => '$us',
             'usd_to_bob_rate' => 11.70,
-            'usd_to_bob_rate_note' => 'BCB · TCO vigente al 17/11/2026',
+            'usd_to_bob_rate_note' => 'Tasa manual de respaldo',
             'postal_modality_label' => 'Modalidad de envío: Postal a Postal',
             'delivery_estimate_notice' => 'Tiempo estimado de entrega: 15 días a partir del pago de su envío.',
             'customs_notice' => 'La tarifa no incluye tributos aduaneros, que se liquidan conforme a normativa vigente.',
@@ -3526,7 +3526,7 @@ class AdminPageController extends Controller
     {
         $items = $this->sectionItems($page, 'postalshopper_calculator');
         $rates = collect([
-            ['id' => null, 'weight' => 1, 'price' => 10.59],
+            ['id' => null, 'weight' => 1, 'price' => 10.57],
             ['id' => null, 'weight' => 2, 'price' => 13.86],
             ['id' => null, 'weight' => 3, 'price' => 17.14],
             ['id' => null, 'weight' => 4, 'price' => 20.41],

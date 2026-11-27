@@ -30,4 +30,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'bisa' => [
+        'exchange_rates_url' => env('BISA_EXCHANGE_RATES_URL', 'https://www.bisa.com/home'),
+    ],
+
 ];

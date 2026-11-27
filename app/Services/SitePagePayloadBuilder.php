@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\SitePage;
 use App\Models\SiteSection;
 use App\Models\SiteSectionItem;
+use App\Models\PostalShopperExchangeRate;
 use App\Support\ContentSecurity;
 
 class SitePagePayloadBuilder
@@ -83,6 +84,7 @@ class SitePagePayloadBuilder
             $sections = collect($payload['sections'])->concat($inactiveSections)->sortBy('sort_order')->values();
             $payload['sections'] = $sections->all();
             $payload['section_map'] = $sections->keyBy('key')->all();
+            $payload = $this->applyLatestBisaRate($payload);
         }
 
         $home = $page->slug === 'home'
@@ -132,6 +134,33 @@ class SitePagePayloadBuilder
         if ($header && $header['is_active']) {
             $sections->prepend($header);
         }
+
+        $payload['sections'] = $sections->values()->all();
+        $payload['section_map'] = $sections->keyBy('key')->all();
+
+        return $payload;
+    }
+
+    private function applyLatestBisaRate(array $payload): array
+    {
+        $latestRate = PostalShopperExchangeRate::query()->latest('fetched_at')->first();
+        if (! $latestRate) {
+            return $payload;
+        }
+
+        $sections = collect($payload['sections'] ?? [])->map(function (array $section) use ($latestRate): array {
+            if (($section['key'] ?? null) !== 'postalshopper_calculator' || ! ($section['is_active'] ?? false)) {
+                return $section;
+            }
+
+            $settings = is_array($section['settings'] ?? null) ? $section['settings'] : [];
+            $settings['usd_to_bob_rate'] = (float) $latestRate->sell_rate;
+            $settings['usd_to_bob_rate_note'] = 'BISA · venta consultada ' .
+                $latestRate->fetched_at->timezone('America/La_Paz')->format('d/m/Y H:i');
+            $section['settings'] = $settings;
+
+            return $section;
+        });
 
         $payload['sections'] = $sections->values()->all();
         $payload['section_map'] = $sections->keyBy('key')->all();
