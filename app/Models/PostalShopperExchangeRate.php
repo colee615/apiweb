@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class PostalShopperExchangeRate extends Model
 {
+    protected $table = 'postalshopper_exchange_rates';
+
     protected $fillable = [
         'buy_rate',
         'sell_rate',

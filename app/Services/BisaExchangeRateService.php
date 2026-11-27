@@ -39,7 +39,7 @@ class BisaExchangeRateService
             'buy_rate' => $buyRate,
             'sell_rate' => $sellRate,
             'source_url' => $url,
-            'fetched_at' => now('UTC'),
+            'fetched_at' => now(),
         ]);
     }
 
